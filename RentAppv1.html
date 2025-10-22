@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent Collection Training App</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for Minecraft-like graphics */
+        .pixel-art {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            width: 100px;
+            height: 100px;
+            border: 2px solid #333;
+        }
+        .pixel {
+            width: 10px;
+            height: 10px;
+        }
+        /* House */
+        .house .roof { background-color: #8B4513; }
+        .house .wall { background-color: #F0E68C; }
+        .house .door { background-color: #A0522D; }
+        .house .window { background-color: #87CEEB; }
+        .house .empty { background-color: transparent; }
+        /* Money */
+        .money .bill { background-color: #228B22; }
+        .money .band { background-color: #FFD700; }
+        .money .empty { background-color: transparent; }
+
+        /* Hide elements by default */
+        .screen {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <!-- ===== WELCOME SCREEN ===== -->
+        <section id="welcome-screen" class="screen bg-white p-8 rounded-lg shadow-xl border border-gray-200">
+            <header class="text-center mb-6">
+                <h1 class="text-3xl md:text-4xl font-bold text-blue-700 mb-6">Fife Council Training</h1>
+            </header>
+
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 mb-8">
+                <!-- Minecraft-style House -->
+                <div class="house pixel-art shadow-lg">
+                    <div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel roof"></div><div class="pixel roof"></div><div class="pixel roof"></div><div class="pixel roof"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div>
+                    <div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel roof"></div><div class="pixel roof"></div><div class="pixel roof"></div><div class="pixel roof"></div><div class="pixel roof"></div><div class="pixel roof"></div><div class="pixel empty"></div><div class="pixel empty"></div>
+                    <div class="pixel empty"></div><div class="pixel roof"></div><div class="pixel roof"></div><div class="pixel roof"></div><div class="pixel roof"></div><div class="pixel roof"></div><div class="pixel roof"></div><div class="pixel roof"></div><div class="pixel roof"></div><div class="pixel empty"></div>
+                    <div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div>
+                    <div class="pixel wall"></div><div class="pixel window"></div><div class="pixel window"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel window"></div><div class="pixel window"></div><div class="pixel wall"></div>
+                    <div class="pixel wall"></div><div class="pixel window"></div><div class="pixel window"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel window"></div><div class="pixel window"></div><div class="pixel wall"></div>
+                    <div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel door"></div><div class="pixel door"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div>
+                    <div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel door"></div><div class="pixel door"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div>
+                    <div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel door"></div><div class="pixel door"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div>
+                    <div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel door"></div><div class="pixel door"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div><div class="pixel wall"></div>
+                </div>
+                 <!-- Minecraft-style Money -->
+                <div class="money pixel-art shadow-lg">
+                    <div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div>
+                    <div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel empty"></div><div class="pixel empty"></div>
+                    <div class="pixel empty"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel empty"></div>
+                    <div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel band"></div><div class="pixel band"></div><div class="pixel band"></div><div class="pixel band"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div>
+                    <div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel band"></div><div class="pixel band"></div><div class="pixel band"></div><div class="pixel band"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div>
+                    <div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel band"></div><div class="pixel band"></div><div class="pixel band"></div><div class="pixel band"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div>
+                    <div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel band"></div><div class="pixel band"></div><div class="pixel band"></div><div class="pixel band"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div>
+                    <div class="pixel empty"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel empty"></div>
+                    <div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel bill"></div><div class="pixel empty"></div><div class="pixel empty"></div>
+                    <div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div><div class="pixel empty"></div>
+                </div>
+            </div>
+
+            <p class="text-lg text-gray-700 text-center mb-8 p-4 bg-gray-50 rounded-md border">
+                "Welcome to the Rent Collection Training App, where you are presented with various
+                scenarios and you need to select the correct outcomes i.e. your actions and how you update Cx"
+            </p>
+
+            <div class="max-w-md mx-auto">
+                <div class="mb-4">
+                    <label for="user-name" class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                    <input type="text" id="user-name" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div class="mb-6">
+                    <label for="job-role" class="block text-sm font-medium text-gray-700 mb-1">Your Job Role</label>
+                    <select id="job-role" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">Select your role...</option>
+                        <option value="Housing Management Officer">Housing Management Officer</option>
+                        <option value="Rent Officer">Rent Officer</option>
+                    </select>
+                </div>
+                <p id="welcome-error" class="text-red-600 text-sm text-center mb-4 hidden"></p>
+                <button id="start-button" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg shadow-md hover:bg-blue-700 transition-colors duration-300">
+                    Start Training
+                </button>
+            </div>
+        </section>
+
+        <!-- ===== SCENARIO SCREEN ===== -->
+        <section id="scenario-screen" class="screen">
+            <header class="flex justify-between items-center mb-4">
+                <h1 class="text-2xl font-bold text-blue-700">Scenario</h1>
+                <button id="start-over-button" class="text-sm text-gray-600 hover:text-blue-700 hover:underline">Start Over</button>
+            </header>
+
+            <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl border border-gray-200">
+                <!-- Scenario text will be injected here -->
+                <article id="scenario-content" class="prose prose-lg max-w-none mb-8">
+                    <p>Loading scenario...</p>
+                </article>
+
+                <!-- Tables will be injected here -->
+                <div id="scenario-tables" class="space-y-6 mb-8"></div>
+
+                <!-- Quiz Form -->
+                <form id="quiz-form" class="space-y-10">
+                    
+                    <!-- Set 1 -->
+                    <fieldset>
+                        <legend class="text-xl font-semibold mb-4 text-gray-800">Set 1: Solutions Offered</legend>
+                        <p class="text-sm text-gray-600 mb-4">Select all actions you offered or will offer the tenant.</p>
+                        <div id="quiz-set-1" class="space-y-3">
+                            <!-- Options injected by JS -->
+                        </div>
+                    </fieldset>
+
+                    <!-- Set 2 -->
+                    <fieldset>
+                        <legend class="text-xl font-semibold mb-4 text-gray-800">Set 2: Pre-Action Requirements</legend>
+                        <p class="text-sm text-gray-600 mb-4">Select all PAR codes you entered on Cx.</p>
+                        <div id="quiz-set-2" class="space-y-3">
+                            <!-- Options injected by JS -->
+                        </div>
+                    </fieldset>
+
+                    <!-- Set 3 -->
+                    <fieldset>
+                        <legend class="text-xl font-semibold mb-4 text-gray-800">Set 3: Cx Action Code</legend>
+                        <p class="text-sm text-gray-600 mb-4">Select the single correct action code for this interaction.</p>
+                        <div id="quiz-set-3" class="space-y-3">
+                            <!-- Options injected by JS -->
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" id="submit-button" class="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg shadow-md hover:bg-green-700 transition-colors duration-300">
+                        Submit Answers
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ===== FEEDBACK SCREEN ===== -->
+        <section id="feedback-screen" class="screen">
+            <header class="text-center mb-6">
+                <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Feedback</h1>
+                <p class="text-lg text-gray-600 mt-2">Here's a breakdown of your responses.</p>
+            </header>
+
+            <div class="bg-white p-6 md:p-8 rounded-lg shadow-xl border border-gray-200">
+                <div id="feedback-content" class="space-y-4">
+                    <!-- Feedback injected by JS -->
+                </div>
+
+                <button id="next-scenario-button" class="w-full mt-8 bg-blue-600 text-white font-bold py-3 px-4 rounded-lg shadow-md hover:bg-blue-700 transition-colors duration-300">
+                    Next Scenario
+                </button>
+            </div>
+        </section>
+
+    </div> <!-- /container -->
+
+    <script type="module">
+        // ===== HELPER FUNCTIONS =====
+        const qs = (selector) => document.querySelector(selector);
+        const qsa = (selector) => document.querySelectorAll(selector);
+        const ce = (tag, className) => {
+            const el = document.createElement(tag);
+            if (className) el.className = className;
+            return el;
+        };
+        const showScreen = (screenId) => {
+            qsa('.screen').forEach(screen => {
+                screen.style.display = 'none';
+            });
+            qs(`#${screenId}`).style.display = 'block';
+        };
+
+        // ===== GLOBAL STATE =====
+        let userName = '';
+        let jobRole = '';
+        let currentScenario = {};
+
+        // ===== 1.0 DATA (from PDF) =====
+
+        // 1.1 Table of Rent Charges
+        // Mapping: [Bedrooms]["Property Type"]
+        // Property Types: 'Flats - 4 in block', 'Houses'
+        const rentCharges = {
+            0: { 'Flats - 4 in block': 183.34, 'Houses': 185.98 },
+            1: { 'Flats - 4 in block': 190.76, 'Houses': 193.52 },
+            2: { 'Flats - 4 in block': 198.26, 'Houses': 201.22 },
+            3: { 'Flats - 4 in block': 206.22, 'Houses': 209.28 },
+            4: { 'Flats - 4 in block': 214.50, 'Houses': 217.64 },
+            5: { 'Flats - 4 in block': null, 'Houses': 226.32 },
+            6: { 'Flats - 4 in block': 232.04, 'Houses': 235.40 },
+            7: { 'Flats - 4 in block': null, 'Houses': 244.80 },
+            8: { 'Flats - 4 in block': null, 'Houses': 254.62 },
+        };
+        // Per spec, we only use "Flats - 4 in block"
+        const rentChargesFlats = {
+            0: 183.34,
+            1: 190.76,
+            2: 198.26,
+            3: 206.22,
+            4: 214.50,
+            6: 232.04,
+            // 5, 7, 8 are null for flats
+        };
+        const validFlatBedrooms = [0, 1, 2, 3, 4, 6];
+
+
+        // 1.2 Minimum Bedroom Requirements
+        const calculateMinBedrooms = (household) => {
+            let bedrooms = 0;
+            
+            // 1. Adult Couple
+            if (household.occupier.id === 'a2') {
+                bedrooms++; // Rule 1
+            }
+            // 2. Single Adult (16+)
+            if (household.occupier.id === 'a1') {
+                bedrooms++; // Rule 2
+            }
+
+            // --- Handle Children ---
+            switch (household.children.id) {
+                case 'c1': // "none"
+                    // No change
+                    break;
+                case 'c2': // "one child"
+                    bedrooms++; // Rule 5: Any other child
+                    break;
+                case 'c3': // "two children, both 16 years old"
+                    bedrooms += 2; // Rule 2: Each person aged 16+
+                    break;
+                case 'c4': // "two children, one under 16 years old the other over 16 years old"
+                    bedrooms++; // Rule 2: for the 16+ child
+                    bedrooms++; // Rule 5: for the "other child" (<16)
+                    break;
+                case 'c5': // "Two Children, same sex, under 10 years old"
+                    bedrooms++; // Rule 4: Two children under 10, regardless of sex
+                    break;
+                case 'c6': // "Two children, different sexes, one is 8 years old and the other 11 years old"
+                    // This is the tricky one.
+                    // Child 1 (8) and Child 2 (11) cannot be paired by Rule 3 (not same sex 10-15) or Rule 4 (not both <10).
+                    // The spec lists this exact case under Rule 5.
+                    // This means Child 1 is "Any other child" (Rule 5)
+                    // And Child 2 is "Any other child" (Rule 5)
+                    bedrooms++; // For the 8-year-old
+                    bedrooms++; // For the 11-year-old
+                    break;
+            }
+            
+            return bedrooms;
+        };
+
+        // 1.3 Bedroom Tax
+        const calculateBedroomTax = (bedroomsInProperty, minBedrooms) => {
+            const spareBedrooms = bedroomsInProperty - minBedrooms;
+            if (spareBedrooms === 1) return 0.14; // 14%
+            if (spareBedrooms >= 2) return 0.25; // 25%
+            return 0; // 0%
+        };
+
+        // 1.5 Rent Debt Policy
+        const rentDebtPolicy = [
+            { status: 'Status 000', min: -Infinity, max: 0.01, action: 'None', type: 'Status 000' },
+            { status: 'Status 001', min: 0.01, max: 99.99, action: 'Reminder Letter', type: '001 Arrears Status 1' },
+            { status: 'Status 002', min: 100.00, max: 249.99, action: 'Reminder Letter', type: '002- Arrears Status 2' },
+            { status: 'Status 02B', min: 250.00, max: 499.99, action: 'Reminder Letter', type: '02B Arrears Status 2B' },
+            { status: 'Status 003', min: 500.00, max: 699.99, action: 'Notice of Proceedings (NOP)', type: '003 - Arrears Status 3' },
+            // Phase 2 (simplified for this generator)
+            { status: 'Status 004', min: 700.00, max: 899.99, action: 'Reminder Letter', type: '004 - Arrears Status 4' },
+            { status: 'Status 005', min: 900.00, max: 1099.99, action: 'Further Reminder Letter', type: '005-Arrears Status 5' },
+            { status: 'Case Review', min: 1100.00, max: 1299.99, action: 'None', type: 'Case Review' },
+            { status: 'Status CAA', min: 1300.00, max: 1499.99, action: 'None', type: 'CAA-Court Action Authorised' },
+            { status: 'Status 007', min: 1500.00, max: 1699.99, action: 'None', type: '007- Arrears Status 7' },
+            { status: 'Status 07B', min: 1700.00, max: Infinity, action: 'None', type: '07B-Arrears Status 7B' },
+        ];
+        
+        const getStatusForDebt = (debt) => {
+            const roundedDebt = parseFloat(debt.toFixed(2));
+            for (const policy of rentDebtPolicy) {
+                if (roundedDebt > policy.min && roundedDebt <= policy.max) {
+                    return policy;
+                }
+            }
+            return rentDebtPolicy[0]; // Default
+        };
+
+        // 1.6 Action Codes On Cx
+        const manualActionCodes = [
+            { code: 'EMR', type: 'EMR - Email Received', action: 'Tenant stated they were laid off; asked for debt advice contacts.' },
+            { code: 'EMS', type: 'EMS - Email Sent', action: 'Email sent with attached payment plan options.' },
+            { code: 'LO', type: 'LO - Letter Sent', action: 'Standard letter sent requesting a call to discuss payment.' },
+            { code: 'TAA', type: 'TAA - Tenancy Assistance Offered', action: 'Tenancy assistance offered, waiting on tenants reply.' },
+            { code: 'TI', type: 'TI - Telephone Call from Tenant', action: 'Tenant called, agreed to clear debt via £25 per month.' },
+            { code: 'TMR', type: 'TMR - SMS received from the tenant', action: "Text received: 'Missed my call, will call back tomorrow AM'." },
+            { code: 'TMS', type: 'TMS - SMS sent to the tenant', action: 'Text sent asking tenant to call to discuss the recent letter.' },
+            { code: 'TOC', type: 'TOC - Telephoned Tenant', action: 'Called tenant; contact made. Agreed to pay ongoing rent.' },
+            { code: 'TON', type: 'TON - Telephone tenant, no answer', action: 'Called tenant 3 times, no answer. Left voicemail.' },
+            { code: 'VC', type: 'VC - visited tenant', action: 'Spoke with tenant at home. Set up a payment plan.' },
+            { code: 'VN', type: 'VN - Visit, no one home', action: 'Left a card and payment arrangement leaflet. No answer.' },
+            { code: 'OI', type: 'OI - Office Interview', action: 'Tenant attended interview. New arrangement set.' },
+            { code: 'OIF', type: 'OIF - Office Interview Fail', action: 'Follow-up letter sent asking for a new interview date.' },
+        ];
+        // Actions for "no contact" scenarios
+        const noContactActions = ['TON', 'VN', 'OIF'];
+
+        // 1.7 Transaction Type Codes
+        const transactionTypes = {
+            incomeBased: { // For d1, d3, d4
+                'Online': 'Payment made by the tenant online.',
+                'Paypoint Payment': 'Payment made at a local shop or post office.',
+                'Automated Telephone Payment': "Payment made via automated telephone system.",
+                'Standing Order': "Payment made direct from the tenant's bank account."
+            },
+            uc: { // For d2
+                'DWP Universal Credit': 'Payment of Universal Credit Housing Costs.',
+                'DWP Arrears Payment': 'A payment deducted from the tenant\'s UC Personal Element.',
+                'Discretionary Housing Payment': 'A supplementary payment awarded by the Council.'
+            },
+            highWage: { // For d5
+                'Online': 'Payment made by the tenant online.',
+                'Direct Debit': 'Recurring payment where the Council takes the payment.',
+                'Standing Order': "Payment made direct from the tenant's bank account."
+            }
+        };
+
+        // 1.8 Pre Actions Requirements
+        // Not needed as data, logic is in feedback section
+
+        // ===== 2.0 SCENARIO GENERATION =====
+
+        // 2.1 & 2.3 Part 1: Household Options
+        const options_a = [
+            { id: 'a1', text: 'sole adult' },
+            { id: 'a2', text: 'Tenant - couple' }
+        ];
+        const options_b = [
+            { id: 'b1', text: 'under state pension age' },
+            { id: 'b2', text: 'over state pension age' }
+        ];
+        const options_c = [
+            { id: 'c1', text: 'none' },
+            { id: 'c2', text: 'one child' },
+            { id: 'c3', text: 'two children, both 16 years old' },
+            { id: 'c4', text: 'two children, one under 16 years old the other over 16 years old' },
+            { id: 'c5', text: 'Two Children, same sex, under 10 years old' },
+            { id: 'c6', text: 'Two children, different sexes, one is 8 years old and the other 11 years old' }
+        ];
+        const options_d = [
+            { id: 'd1', text: 'part-time work, minimum wage' },
+            { id: 'd2', text: 'UC' },
+            { id: 'd3', text: 'self employment' },
+            { id: 'd4', text: 'Unknown' },
+            { id: 'd5', text: 'earning a high wage' }
+        ];
+
+        // 2.3 Part 3: Engagement Options
+        const options_h = [
+            { id: 'h1', text: 'you visited the tenant and they were happy to discuss their rent debt' },
+            { id: 'h2', text: 'you phoned the tenant and they were happy to discuss their rent debt' },
+            { id: 'h3', text: 'you invited the tenant to an office interview, which they attended and was happy to discuss their rent debt' },
+            { id: 'h4', text: "you invited the tenant to a meeting at your office, but they didn't attend" },
+            { id: 'h5', text: 'you visited the tenant but no one answered the door' },
+            { id: 'h6', text: 'you phoned the tenant but no one answered the call' },
+            { id: 'h7', text: 'you answered a call from the tenant they were happy to discuss their rent debt' }
+        ];
+        const contactMadeIds = ['h1', 'h2', 'h3', 'h7'];
+
+        // 2.3 Part 4: Interaction Reason Options
+        const options_reasons = [
+            { id: 'ac', text: 'no money after recent car repairs', constraints: {} },
+            { id: 'ad', text: 'recently become unemployed', constraints: { income: ['d3', 'd4'] } },
+            { id: 'ae', text: 'their UC award sanctioned', constraints: {} }, // Will link to 'an'
+            { id: 'af', text: 'mental health issues', constraints: {} },
+            { id: 'ag', text: 'a lot of debt owed to other creditors, so are paying them instead of rent', constraints: {} },
+            { id: 'ah', text: 'no wages this week', constraints: { notIncome: ['d2', 'd5'] } },
+        ];
+
+        // Solution Options (for quiz)
+        const quizSet1 = [
+            { id: 'ai', text: 'Request a payment arrangement.' },
+            { id: 'aj', text: 'Offer a benefit check.' },
+            { id: 'ak', text: 'Offer to refer the tenant to CARF for debt advice.' },
+            { id: 'al', text: 'Offer tenancy assistance.' },
+            { id: 'am', text: 'State that a financial statement is required.' },
+            { id: 'an', text: 'Refer to the UC Team or a Welfare Support Assistant.' },
+            { id: 'ao', text: 'Plan to phone / text / email the tenant.' },
+            { id: 'ap', text: 'Plan to visit the tenant.' },
+            { id: 'aq', text: 'Start an investigation to see if the tenant has abandoned the property (Form AB1).' },
+            { id: 'ar', text: 'Apply for an MPTL (Managed Payment to Landlord).' },
+            { id: 'as', text: 'Apply for an APA (Alternative Payment Arrangement).' },
+            { id: 'bm_tax', text: 'Apply for DHP for the bedroom tax.' } // Renamed to avoid conflict
+        ];
+        const quizSet2 = [
+            { id: 'ba', text: 'PAA (PR1-TT/Arrears/Charges detailed to the tenant)' },
+            { id: 'bb', text: 'PAD (PR3-explaining to the tenant were to receive Debt Advice & Assist)' },
+            { id: 'bc', text: 'PAP (PR4-Pay Plan Requested from the tenant)' },
+            { id: 'bm_pas', text: 'PAS (PR4-agreed a payment Plan with the tenant)' }, // Renamed
+            { id: 'bd', text: 'PNA (PAR 1 to 5 Contact Attempt with the tenant)' },
+            { id: 'be', text: 'PAB (PR2/5-help tenant claiming HB or UC)' }
+        ];
+        const quizSet3 = [
+            { id: 'bf', text: 'TON (Telephone out not successful)', mapsTo: 'h6' },
+            { id: 'bg', text: 'TI (Telephone Call from Tenant)', mapsTo: 'h7' },
+            { id: 'bh', text: 'TOC (Telephone out Contact)', mapsTo: 'h2' },
+            { id: 'bi', text: 'VC (Visit to Tenant - Contact)', mapsTo: 'h1' },
+            { id: 'bj', text: 'VN (Visit to Tenant - Non Contact)', mapsTo: 'h5' },
+            { id: 'bk', text: 'OI (Office Interview with a tenant)', mapsTo: 'h3' },
+            { id: 'bl', text: 'OIF (Tenant failed to attend an Office Interview)', mapsTo: 'h4' }
+        ];
+
+        // --- Helper: Get Random Item ---
+        const getRandomItem = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        
+        // --- Helper: Format Date ---
+        const formatDate = (date) => {
+            return date.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        };
+        
+        // --- Helper: Add Days ---
+        const addDays = (date, days) => {
+            const result = new Date(date);
+            result.setDate(result.getDate() + days);
+            return result;
+        };
+        
+        // --- Helper: Format Currency ---
+        const formatCurrency = (num) => {
+            return new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(num);
+        };
+        
+        // --- Helper: Get Start Monday (e.g., 01/09/2025) ---
+        const getStartMonday = () => {
+             // 01/09/2025 is a Monday
+             return new Date('2025-09-01T00:00:00Z');
+        };
+
+        // ===== 2.0 CORE: generateScenario() =====
+        const generateScenario = (role) => {
+            // Part 1: Define Household
+            const household = {
+                occupier: getRandomItem(options_a),
+                age: getRandomItem(options_b),
+                children: getRandomItem(options_c),
+                income: getRandomItem(options_d),
+            };
+
+            // Part 2: Calculate Rent
+            const minBedrooms = calculateMinBedrooms(household);
+            // Find a valid flat size >= min bedrooms
+            const possibleSizes = validFlatBedrooms.filter(beds => beds >= minBedrooms);
+            const chosenBedrooms = (possibleSizes.length > 0) ? getRandomItem(possibleSizes) : getRandomItem(validFlatBedrooms); // Fallback
+            const fortnightlyRent = rentChargesFlats[chosenBedrooms];
+            const bedroomTaxRate = calculateBedroomTax(chosenBedrooms, minBedrooms);
+            const hasBedroomTax = bedroomTaxRate > 0 && household.income.id === 'd2'; // Only relevant for UC
+            
+            // Part 3: Define Engagement
+            const engagement = getRandomItem(options_h);
+            const contactMade = contactMadeIds.includes(engagement.id);
+
+            // Part 4: Define Interaction Reason
+            let reason = null;
+            if (contactMade) {
+                const validReasons = options_reasons.filter(r => {
+                    if (r.constraints.income && !r.constraints.income.includes(household.income.id)) return false;
+                    if (r.constraints.notIncome && r.constraints.notIncome.includes(household.income.id)) return false;
+                    return true;
+                });
+                reason = getRandomItem(validReasons);
+            }
+            
+            // Part 5 & 6: Generate Tables (NEW LOGIC)
+            // This logic is now sequential:
+            // 1. Build Transactions table
+            // 2. Build Actions table based on Transactions
+            
+            const transactions = [];
+            const actions = [];
+            const startDate = getStartMonday(); // 01/09/25
+            
+            // Determine target debt based on role
+            const targetDebtMin = (role === 'Rent Officer') ? 500.00 : 0.01;
+            const targetDebtMax = (role === 'Rent Officer') ? 800.00 : 499.99; // Cap at 800 for simplicity
+            const targetFinalDebt = targetDebtMin + Math.random() * (targetDebtMax - targetDebtMin);
+
+            // Calculate payments needed to hit the target
+            const totalCharges = 3 * fortnightlyRent;
+            let totalPayment = totalCharges - targetFinalDebt;
+            
+            // Ensure payments are realistic
+            if (totalPayment < 0) totalPayment = 0; // Don't have negative payments
+            if (totalPayment > totalCharges * 0.9) totalPayment = totalCharges * 0.9; // Ensure some debt remains
+            
+            const payment1 = totalPayment * (0.3 + Math.random() * 0.4); // 30-70% split
+            const payment2 = totalPayment - payment1;
+
+            // --- 1. Build Transaction Table Chronologically ---
+            let date = startDate;
+            
+            // Charge 1 (01/09/25)
+            transactions.push({ date: new Date(date.getTime()), type: 'Standard Rent', value: fortnightlyRent });
+            
+            // Payment 1 (e.g., 05/09/25)
+            if (payment1 > 0) {
+                transactions.push({ date: addDays(date, 4), type: 'Online', value: -payment1 });
+            }
+            
+            // Charge 2 (15/09/25)
+            date = addDays(startDate, 14);
+            transactions.push({ date: new Date(date.getTime()), type: 'Standard Rent', value: fortnightlyRent });
+            
+            // Payment 2 (e.g., 19/09/25)
+            if (payment2 > 0) {
+                transactions.push({ date: addDays(date, 4), type: 'Paypoint Payment', value: -payment2 });
+            }
+            
+            // Charge 3 (29/09/25)
+            date = addDays(startDate, 28);
+            transactions.push({ date: new Date(date.getTime()), type: 'Standard Rent', value: fortnightlyRent });
+
+            // Sort transactions by date (just in case, though they are sequential)
+            transactions.sort((a, b) => a.date - b.date);
+            
+            // --- 2. Process Transactions & Build Actions Table ---
+            let runningBalance = 0;
+            const lastChargeDate = transactions.filter(t => t.type === 'Standard Rent').pop().date;
+
+            for (const t of transactions) {
+                // Calculate running balance
+                runningBalance += t.value;
+                t.balance = runningBalance;
+                
+                // Format date string for display
+                t.dateStr = formatDate(t.date);
+
+                // If this is a rent charge, determine status AND add to Actions table
+                if (t.type === 'Standard Rent') {
+                    t.statusNote = getStatusForDebt(runningBalance);
+                    
+                    // ADD to Actions Table
+                    actions.push({ 
+                        date: t.dateStr, 
+                        type: t.statusNote.type, 
+                        action: '' 
+                    });
+                    
+                    // Add a Manual Action 7 days later (if it's not the last one)
+                    if (t.date.getTime() < lastChargeDate.getTime()) {
+                        const manualActionDate = addDays(t.date, 7);
+                        const manualAction = getRandomItem(manualActionCodes.filter(a => noContactActions.includes(a.code)));
+                        actions.push({
+                            date: formatDate(manualActionDate),
+                            type: manualAction.type,
+                            action: manualAction.action
+                        });
+                    }
+                }
+            }
+            
+            // Add final manual action 7 days after last charge
+            const finalManualActionDate = addDays(lastChargeDate, 7);
+            const manualAction = getRandomItem(manualActionCodes.filter(a => noContactActions.includes(a.code)));
+            actions.push({
+                date: formatDate(finalManualActionDate),
+                type: manualAction.type,
+                action: manualAction.action
+            });
+
+            const finalDebt = runningBalance;
+            const rentFortnightsInDebt = finalDebt / fortnightlyRent;
+            
+            // Final check to ensure debt matches role
+            if ((role === 'Rent Officer' && finalDebt < 500) || (role === 'Housing Management Officer' && finalDebt >= 500)) {
+                // If mismatch, recurse. This is a safeguard.
+                console.warn(`Debt mismatch, regenerating. Role: ${role}, Debt: ${finalDebt}`);
+                return generateScenario(role);
+            }
+
+            // Construct Scenario Text
+            const scenarioText = `
+                <p>The tenant is a <strong>${household.occupier.text}</strong>, <strong>${household.age.text}</strong>, with children: <strong>${household.children.text}</strong>. The tenant's last known income was: <strong>${household.income.text}</strong>.</p>
+                <p>The rent charge for their ${chosenBedrooms}-bedroom flat is <strong>${formatCurrency(fortnightlyRent)}</strong> per fortnight. The minimum bedrooms required for this household is ${minBedrooms}.</p>
+                <p><strong>Your Interaction:</strong> ${engagement.text}.</p>
+                ${reason ? `<p>The tenant advised you: "<strong>${reason.text}</strong>"</p>` : ''}
+                <p>The current rent debt is <strong>${formatCurrency(finalDebt)}</strong>.</p>
+            `;
+
+            return {
+                household,
+                fortnightlyRent,
+                minBedrooms,
+                chosenBedrooms,
+                hasBedroomTax,
+                engagement,
+                contactMade,
+                reason,
+                finalDebt,
+                rentFortnightsInDebt,
+                transactions,
+                actions,
+                text: scenarioText
+            };
+        };
+        
+        // ===== RENDER FUNCTIONS =====
+        
+        const createTable = (headers, data) => {
+            const table = ce('table', 'w-full text-sm border-collapse border border-gray-300');
+            const thead = ce('thead', 'bg-gray-100');
+            const tr = ce('tr');
+            headers.forEach(h => {
+                const th = ce('th', 'p-2 border border-gray-300 text-left font-semibold text-gray-700');
+                th.textContent = h;
+                tr.appendChild(th);
+            });
+            thead.appendChild(tr);
+            table.appendChild(thead);
+            
+            const tbody = ce('tbody');
+            data.forEach(row => {
+                const tr = ce('tr', 'even:bg-white odd:bg-gray-50');
+                headers.forEach(h => {
+                    const td = ce('td', 'p-2 border border-gray-300');
+                    let value;
+
+                    // Handle specific mapping based on new data structure
+                    if (h === 'Date') {
+                        value = row.dateStr || row.date; // Use pre-formatted date string
+                    } else if (h === 'Action Type') {
+                        value = row.type;
+                    } else if (h === 'Action') {
+                        value = row.action;
+                    } else if (h === 'Transaction Type') {
+                        value = row.type;
+                    } else if (h === 'Transaction Value') {
+                        value = formatCurrency(row.value);
+                    } else if (h === 'Rent Account Balance') {
+                        value = formatCurrency(row.balance);
+                    } else if (h === 'Arrears Status Note') {
+                        value = row.statusNote ? `${row.statusNote.status} (R=${formatCurrency(row.balance)})` : '';
+                    } else {
+                        value = row[h.toLowerCase()]; // Fallback
+                    }
+                    
+                    td.textContent = value;
+
+                    // Add color for transaction values
+                    if (h === 'Transaction Value') {
+                        if (row.value < 0) {
+                            td.classList.add('text-green-600');
+                        } else if (row.value > 0) {
+                            td.classList.add('text-red-600');
+                        }
+                    }
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            
+            return table;
+        };
+
+        const renderScenario = (scenario) => {
+            // Render text
+            qs('#scenario-content').innerHTML = scenario.text;
+            
+            // Render tables
+            const tablesDiv = qs('#scenario-tables');
+            tablesDiv.innerHTML = '';
+            
+            const actionTable = createTable(['Date', 'Action Type', 'Action'], scenario.actions);
+            const actionHeader = ce('h3', 'text-xl font-semibold mb-2 text-gray-800');
+            actionHeader.textContent = 'Table of Actions';
+            tablesDiv.appendChild(actionHeader);
+            tablesDiv.appendChild(actionTable);
+            
+            const transTable = createTable(['Date', 'Transaction Type', 'Transaction Value', 'Rent Account Balance', 'Arrears Status Note'], scenario.transactions);
+            const transHeader = ce('h3', 'text-xl font-semibold mt-6 mb-2 text-gray-800');
+            transHeader.textContent = 'Table of Transactions';
+            tablesDiv.appendChild(transHeader);
+            tablesDiv.appendChild(transTable);
+            
+            // Render Quiz
+            renderQuizSet(quizSet1, '#quiz-set-1', 'checkbox');
+            renderQuizSet(quizSet2, '#quiz-set-2', 'checkbox');
+            renderQuizSet(quizSet3, '#quiz-set-3', 'radio');
+        };
+        
+        const renderQuizSet = (options, containerId, type) => {
+            const container = qs(containerId);
+            container.innerHTML = '';
+            options.forEach(opt => {
+                const div = ce('div', 'flex items-center');
+                const input = ce('input', 'h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500');
+                input.id = `opt-${opt.id}`;
+                input.type = type;
+                input.name = (type === 'radio') ? 'quiz-set-3' : `opt-${opt.id}`;
+                input.value = opt.id;
+                
+                const label = ce('label', 'ml-3 block text-base text-gray-700');
+                label.htmlFor = `opt-${opt.id}`;
+                label.textContent = opt.text;
+                
+                div.appendChild(input);
+                div.appendChild(label);
+                container.appendChild(div);
+            });
+        };
+        
+        // ===== FEEDBACK LOGIC =====
+        const getFeedback = (scenario, selections) => {
+            const feedback = [];
+            const { household, contactMade, engagement, reason, finalDebt, rentFortnightsInDebt, hasBedroomTax } = scenario;
+            
+            // --- Helper for feedback items ---
+            const addFeedback = (text, isCorrect) => {
+                feedback.push({ text, isCorrect });
+            };
+
+            // --- SET 1 FEEDBACK ---
+            feedback.push({ text: "Set 1: Solutions Offered", isHeader: true });
+            
+            // ai) request payment
+            if (selections.includes('ai')) {
+                addFeedback("Requesting a payment arrangement: Correct. You should always seek an arrangement.", true);
+            } else {
+                addFeedback("You did not select 'Request a payment arrangement'. If you speak with a tenant always seek a payment arrangement... even if all the tenant can manage initially is paying the ongoing rent charge.", false);
+            }
+            
+            // aj) benefit check
+            const shouldOfferBenefitCheck = household.income.id !== 'd5';
+            if (selections.includes('aj')) {
+                if (shouldOfferBenefitCheck) {
+                    addFeedback("Offering a benefit check: Correct, this is a good action.", true);
+                } else {
+                    addFeedback("You offered a benefit check, but the tenant has a high wage. This is not necessary unless their circumstances have changed.", false);
+                }
+            } else {
+                if (shouldOfferBenefitCheck) {
+                    addFeedback("You did not offer a benefit check. Unless the tenant has a high income, you should always offer this.", false);
+                } else {
+                    addFeedback("Not offering a benefit check: Correct, as the tenant has a high wage.", true);
+                }
+            }
+            
+            // ak) refer to CARF
+            if (selections.includes('ak')) {
+                addFeedback("You offered a referral to CARF. Remember: debt advice from CARF is normally needed if the tenant has debts in addition to rent and council tax. If they have rent and council tax debt check Callcredit for information about any other debts.", true);
+            } else {
+                addFeedback("You did not offer a referral to CARF. Ask: does the tenant have other debt in additional to the rent debt? Debt advice from CARF is normally needed if... check Callcredit for information.", true);
+            }
+            
+            // al) offer tenancy assistance
+            if (selections.includes('al')) {
+                addFeedback("You offered tenancy assistance. Great idea, it's always good to offer support to tenants. Remember to use Action code TAA where you offer support and the tenant declines.", true);
+            } else {
+                addFeedback("You did not offer tenancy assistance. All tenants should be offered support, have a discussion about what they're struggling with.", false);
+            }
+            
+            // am) financial statement
+            // Simplified: We'll just provide the feedback regardless
+            if (selections.includes('am')) {
+                addFeedback("You requested a financial statement. Note: if the debt will probably be paid-off within 12 months... we don't need a financial statement.", true);
+            } else {
+                addFeedback("You did not request a financial statement. Ask: how long will it take to pay-off the rent debt? If the debt will take over 12 months to pay a financial statement should be completed.", true);
+            }
+            
+            // an) refer to UC Team
+            const shouldReferUC = (reason && reason.id === 'ae');
+            if (selections.includes('an')) {
+                if (shouldReferUC) {
+                    addFeedback("Referring to UC Team: Correct, as the tenant's UC was sanctioned.", true);
+                } else {
+                    addFeedback("You referred to the UC Team. Note: if the tenant's circumstances are complicated... refer to the UC Team... Alternatively ask the UC Officer / Welfare Support Assistant how you would best help the tenant.", true); // General feedback
+                }
+            } else {
+                if (shouldReferUC) {
+                    addFeedback("You did not refer to the UC Team, but the tenant's UC was sanctioned. This referral would be appropriate.", false);
+                } else {
+                    addFeedback("Not referring to UC Team. Note: most tenant's circumstances are straight forward and don't need support from either a UC Officer or a WSA.", true);
+                }
+            }
+            
+            // ao) phone/text/email
+            const shouldTryContact = !contactMade; // h4, h5, h6
+            if (selections.includes('ao')) {
+                if (shouldTryContact) {
+                    addFeedback("Planning to phone/text/email: Good answer. The sooner you speak with the tenant, the better.", true);
+                } else {
+                    addFeedback("You planned to phone/text/email, but you already made contact.", false);
+                }
+            } else {
+                if (shouldTryContact) {
+                    addFeedback("You did not plan a follow-up contact. If you need to speak with the tenant try all methods when they don't respond to you first attempt.", false);
+                }
+            }
+            
+            // ap) visit tenant
+            const shouldVisit = !contactMade; // h4, h5, h6
+            if (selections.includes('ap')) {
+                if (shouldVisit) {
+                    addFeedback("Planning to visit the tenant: You're right, it may be worthwhile visiting the tenant, especially if this is the 2nd or third time the tenant hasn't responded.", true);
+                } else {
+                    addFeedback("You planned to visit, but you just spoke with them. There's no need to visit.", false);
+                }
+            } else {
+                if (!shouldVisit) {
+                    addFeedback("Not planning to visit: You're right, there's no need to visit the tenant as you just spoke with them.", true);
+                }
+            }
+            
+            // aq) abandon property
+            const mightBeAbandoned = engagement.id === 'h5'; // Visit, no contact
+            if (selections.includes('aq')) {
+                if (mightBeAbandoned) {
+                    addFeedback("Starting abandonment investigation: This could be correct if you saw signs of abandonment.", true);
+                } else {
+                    addFeedback("You started an abandonment investigation. If you've reason(s) to think a tenant has moved out it's probably best to visit the property before sending the AB1.", false);
+                }
+            } else {
+                if (mightBeAbandoned) {
+                    addFeedback("You did not start an abandonment investigation. There are may be signs when you visited that the tenant may not be living at the property, if so starting form AB1... is worthwhile.", true); // This is neutral advice
+                }
+            }
+            
+            // ar) MPTL
+            const isUCTenant = household.income.id === 'd2';
+            // Spec says "4 fortnights" but also ">= 2 fortnights" in another part. Let's use 2 as 4 weeks.
+            // Spec: "$>=4$ fortnights" but also "is the tenant at least 4 fortnights in rent arrears"
+            // Let's stick to 4 fortnights.
+            const is4FortnightsDebt = rentFortnightsInDebt >= 4;
+            const shouldApplyMPTL = isUCTenant && is4FortnightsDebt;
+            if (selections.includes('ar')) {
+                if (shouldApplyMPTL) {
+                    addFeedback("Applying for MPTL: Correct, tenant is on UC and has sufficient arrears.", true);
+                } else {
+                    addFeedback("You applied for MPTL. Is the tenant in receipt of UC and are they at least 4 fortnights in rent arrears... If not the DWP won't accept a MPTL request.", false);
+                }
+            } else {
+                if (shouldApplyMPTL) {
+                    addFeedback("You did not apply for MPTL. The tenant is at least 4 fortnights in rent arrears... If so a MPTL should be applied for.", false);
+                }
+            }
+            
+            // as) APA
+            const shouldApplyAPA = isUCTenant && !shouldApplyMPTL; // APA if not eligible for MPTL (or instead of)
+            if (selections.includes('as')) {
+                if (isUCTenant) {
+                    // Feedback from spec implies APA is generally good for UC, but MPTL is for high arrears.
+                    // "If ar) is a correct solution then as) is not a correct solution"
+                    if (shouldApplyMPTL) {
+                        addFeedback("You applied for APA, but the arrears are high enough for an MPTL, which is preferred.", false);
+                    } else {
+                        addFeedback("Applying for APA: This is a good option for UC tenants to get housing costs paid direct.", true);
+                    }
+                } else {
+                    addFeedback("You applied for APA. Is the tenant in receipt of UC? Check the most recent Atlas file if you're not sure.", false);
+                }
+            } else {
+                if (isUCTenant && !shouldApplyMPTL) {
+                    addFeedback("You did not apply for APA. It's likely you can get future UC Housing costs payments sent direct to Fife Council, apply for an APA.", true); // Neutral advice
+                }
+            }
+            
+            // bm_tax) DHP for bedroom tax
+            if (selections.includes('bm_tax')) {
+                if (hasBedroomTax) {
+                    addFeedback("Applying for DHP for bedroom tax: Correct. The tenant is on UC and has spare bedrooms.", true);
+                } else {
+                    addNote = "the tenant isn't affected by the bedroom tax";
+                    // Check if a DWP payment was 75% or 86% of rent
+                    const ucPayment = scenario.transactions.find(t => t.type.includes('DWP'));
+                    if (ucPayment) {
+                        const rent = scenario.fortnightlyRent;
+                        const paymentVal = Math.abs(ucPayment.value);
+                        if (Math.abs(paymentVal - (rent * 0.75)) < 1 || Math.abs(paymentVal - (rent * 0.86)) < 1) {
+                            addNote = "the transaction table shows a reduced payment, but the household calculation didn't trigger bedroom tax. This might be an error.";
+                        }
+                    }
+                    addFeedback(`You applied for DHP, but ${addNote}.`, false);
+                }
+            } else {
+                if (hasBedroomTax) {
+                    addFeedback("You did not apply for DHP. The property is under occupied... check to see if their UC Housing costs are reduced... if so apply for DHP for under occupancy.", false);
+                }
+            }
+            
+            // --- SET 2 FEEDBACK ---
+            feedback.push({ text: "Set 2: Pre-Action Requirements", isHeader: true });
+
+            // ba) PAA
+            if (selections.includes('ba')) {
+                if (contactMade) addFeedback("PAR code PAA: Correct, as you spoke with the tenant.", true);
+                else addFeedback("PAR code PAA: Incorrect. You can only use this PAR code if you spoke with the tenant about their rent liability and rent debt.", false);
+            } else {
+                if (contactMade) addFeedback("You did not select PAA. If you speak with the tenant you need to make sure they know what their rent liability is and how much rent debt they have.", false);
+            }
+            
+            // bb) PAD
+            if (selections.includes('bb')) {
+                if (contactMade) addFeedback("PAR code PAD: Correct, as you spoke with the tenant.", true);
+                else addFeedback("PAR code PAD: Incorrect. You can only use this PAR code if you spoke with the tenant about their rent liability.", false); // Spec text is a bit off, but following it
+            } else {
+                if (contactMade) addFeedback("You did not select PAD. If you speak with the tenant you need to offer them debt advice e.g. via CARF.", false);
+            }
+            
+            // bc) PAP
+            if (selections.includes('bc')) {
+                addFeedback("PAR code PAP: Correct, this should always be selected as an arrangement is discussed/requested.", true);
+            } else {
+                addFeedback("You did not select PAP. If you speak with the tenant you need to ensure a payment arrangement is discussed.", false);
+            }
+            
+            // bm_pas) PAS
+            if (selections.includes('bm_pas')) {
+                addFeedback("PAR code PAS: Incorrect. You can only use this PAR code if you spoke with the tenant and they AGREED a payment plan with you. PAP is for requesting.", false);
+            }
+            
+            // bd) PNA
+            if (selections.includes('bd')) {
+                if (!contactMade) addFeedback("PAR code PNA: Correct, as no contact was made.", true);
+                else addFeedback("PAR code PNA: Incorrect. You can only use this PAR code if you didn't speak with the tenant.", false);
+            } else {
+                if (!contactMade) addFeedback("You did not select PNA. If you don't speak with the tenant you need to use this PAR code.", false);
+            }
+            
+            // be) PAB
+             if (selections.includes('be')) {
+                if (contactMade) addFeedback("PAR code PAB: Correct, as you spoke with the tenant.", true);
+                else addFeedback("PAR code PAB: Incorrect. You can only use this PAR code if you spoke with the tenant about their option of claiming housing benefit or universal credit.", false);
+            } else {
+                if (contactMade) addFeedback("You did not select PAB. If you speak with the tenant you need to ask if they want to claim HB / UC...", false);
+            }
+
+            // --- SET 3 FEEDBACK ---
+            feedback.push({ text: "Set 3: Cx Action Code", isHeader: true });
+            const set3Selected = selections.find(s => quizSet3.map(qs3 => qs3.id).includes(s)); // Get the Set 3 selection
+            const correctSet3 = quizSet3.find(opt => opt.mapsTo === engagement.id);
+            
+            if (!set3Selected) {
+                addFeedback("You did not select an action code. The correct code was " + correctSet3.text, false);
+            } else if (set3Selected === correctSet3.id) {
+                addFeedback(correctSet3.text + ": This was the correct action code to record the outcome of your interaction.", true);
+            } else {
+                const wrongOption = quizSet3.find(opt => opt.id === set3Selected);
+                addFeedback("You selected " + wrongOption.text + ". This was incorrect. The correct code for '" + engagement.text + "' is " + correctSet3.text + ".", false);
+            }
+            
+            return feedback;
+        };
+        
+        const renderFeedback = (feedback) => {
+            const container = qs('#feedback-content');
+            container.innerHTML = '';
+            
+            feedback.forEach(item => {
+                if (item.isHeader) {
+                    const h3 = ce('h3', 'text-xl font-semibold mt-6 mb-2 text-gray-800 border-b pb-1');
+                    h3.textContent = item.text;
+                    container.appendChild(h3);
+                } else {
+                    const div = ce('div', 'p-3 rounded-md border');
+                    const text = ce('p', 'text-base');
+                    text.textContent = item.text;
+                    
+                    if (item.isCorrect) {
+                        div.classList.add('bg-green-50', 'border-green-300');
+                        text.classList.add('text-green-800');
+                    } else {
+                        div.classList.add('bg-red-50', 'border-red-300');
+                        text.classList.add('text-red-800');
+                    }
+                    div.appendChild(text);
+                    container.appendChild(div);
+                }
+            });
+        };
+
+        // ===== EVENT HANDLERS =====
+        
+        const handleStart = () => {
+            userName = qs('#user-name').value;
+            jobRole = qs('#job-role').value;
+            const errorEl = qs('#welcome-error');
+            
+            if (!userName || !jobRole) {
+                errorEl.textContent = 'Please enter your name and select your job role.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            errorEl.classList.add('hidden');
+            
+            console.log(`Starting training for ${userName} as ${jobRole}`);
+            currentScenario = generateScenario(jobRole);
+            renderScenario(currentScenario);
+            showScreen('scenario-screen');
+        };
+        
+        const handleSubmit = (e) => {
+            e.preventDefault();
+            
+            const selectedOptions = [];
+            qsa('#quiz-form input:checked').forEach(input => {
+                selectedOptions.push(input.value);
+            });
+            
+            const feedback = getFeedback(currentScenario, selectedOptions);
+            renderFeedback(feedback);
+            showScreen('feedback-screen');
+            window.scrollTo(0, 0);
+        };
+        
+        const handleNextScenario = () => {
+            console.log("Loading next scenario...");
+            currentScenario = generateScenario(jobRole);
+            renderScenario(currentScenario);
+            showScreen('scenario-screen');
+            window.scrollTo(0, 0);
+        };
+        
+        const handleStartOver = () => {
+            userName = '';
+            jobRole = '';
+            qs('#user-name').value = '';
+            qs('#job-role').value = '';
+            showScreen('welcome-screen');
+        };
+
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', () => {
+            // Show welcome screen
+            showScreen('welcome-screen');
+            
+            // Attach listeners
+            qs('#start-button').addEventListener('click', handleStart);
+            qs('#quiz-form').addEventListener('submit', handleSubmit);
+            qs('#next-scenario-button').addEventListener('click', handleNextScenario);
+            qs('#start-over-button').addEventListener('click', handleStartOver);
+        });
+
+    </script>
+</body>
+</html>
